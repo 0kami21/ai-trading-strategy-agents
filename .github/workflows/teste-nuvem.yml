@@ -1,0 +1,35 @@
+name: Teste ATSA na nuvem
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar componentes
+        run: pip install -e ".[all]"
+
+      - name: Testar motor de estrategias
+        run: atsa demo
+
+      - name: Salvar resultados
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados
+          path: .atsa-demo/reports/
+          include-hidden-files: true
+          retention-days: 7
